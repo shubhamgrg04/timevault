@@ -6,7 +6,7 @@ import { ALLOWED_MIME, isValidEmail, MAX_DISPLAY_NAME, MAX_IMAGES, MAX_TOTAL_BYT
 import { ApiFailure, sealSubmission } from '../lib/api'
 import { plural } from '../lib/dates'
 import { prepareNote, preparePhoto, rejectReason, type Item } from '../lib/items'
-import { refreshMe } from '../lib/me'
+import { refreshMe, useMe } from '../lib/me'
 import { ItemGrid } from './ItemGrid'
 import { LookPicker } from './LookPicker'
 import { SignIn } from './SignIn'
@@ -40,9 +40,13 @@ export function SealFlow({
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(0)
   const [notes, setNotes] = useState<string[]>([])
-  const [name, setName] = useState('')
+  const me = useMe()
+  // Null until typed in, so whoever is signed in fills these whenever that's known, and never over their edits.
+  const [typedName, setName] = useState<string | null>(null)
+  const [typedEmail, setEmail] = useState<string | null>(null)
+  const name = typedName ?? me?.name ?? ''
+  const email = typedEmail ?? me?.email ?? ''
   const [look, setLook] = useState<Look>(randomLook)
-  const [email, setEmail] = useState('')
   const [dragging, setDragging] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const writer = useRef<HTMLTextAreaElement>(null)

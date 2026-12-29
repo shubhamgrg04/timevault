@@ -3,7 +3,15 @@ import { createHash } from 'node:crypto'
 import { expect, test, type APIRequestContext } from '@playwright/test'
 import { emailCount, loginCode, makeShot } from './helpers'
 
-const sql = (command: string) => execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', '--local', '--persist-to', '.wrangler/e2e', '--command', command])
+/** The running server shares this database, so a write can find it locked for a moment. */
+function sql(command: string, tries = 3) {
+  try {
+    execFileSync('npx', ['wrangler', 'd1', 'execute', 'DB', '--local', '--persist-to', '.wrangler/e2e', '--command', command])
+  } catch (e) {
+    if (tries <= 1 || !/SQLITE_BUSY/.test(String((e as { stderr?: unknown }).stderr))) throw e
+    sql(command, tries - 1)
+  }
+}
 const ask = (r: APIRequestContext, email: string) => r.post('/api/auth/code', { data: { email } })
 const enter = (r: APIRequestContext, id: string, code: string) => r.post('/api/auth/login', { data: { id, code } })
 const not = (code: string) => (code === '111111' ? '222222' : '111111')

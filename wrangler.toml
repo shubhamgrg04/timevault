@@ -4,7 +4,7 @@ pages_build_output_dir = "dist"
 
 [vars]
 APP_BASE_URL = "https://timefold.shubhamgrg.com"
-EMAIL_FROM = "Timevault <seal@timefold.shubhamgrg.com>"
+EMAIL_FROM = "Timevault <seal@timevault.shubhamgrg.com>"
 
 # RESEND_API_KEY and AUTH_SECRET are secrets:
 #   npx wrangler pages secret put AUTH_SECRET
