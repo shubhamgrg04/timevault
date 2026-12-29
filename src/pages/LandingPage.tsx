@@ -2,12 +2,14 @@ import { motion, useAnimationControls } from 'framer-motion'
 import { useState } from 'react'
 import type { Color, Look } from '../../shared/look'
 import { SealedEnvelope } from '../components/SealedEnvelope'
-import { ButtonLink, Page } from '../components/ui'
+import { Button, ButtonLink, Page } from '../components/ui'
+import { VideoDialog } from '../components/VideoDialog'
 import { currentManifestYear } from '../lib/dates'
 import { buzz } from '../lib/motion'
 
 export function LandingPage() {
   const year = currentManifestYear()
+  const [watching, setWatching] = useState(false)
 
   return (
     <Page
@@ -27,11 +29,15 @@ export function LandingPage() {
         <p className="mt-6 max-w-lg text-lg leading-snug font-semibold text-balance sm:mt-9 sm:text-xl">
           Type your manifestations or add photos, alone or with friends. Everything stays shut until the end of {year}.
         </p>
-        <ButtonLink to="/new" className="mt-7">
-          Create a Vault
-        </ButtonLink>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <ButtonLink to="/new">Create a Vault</ButtonLink>
+          <Button variant="white" onClick={() => setWatching(true)}>
+            Watch Video
+          </Button>
+        </div>
       </div>
       <Pile />
+      {watching && <VideoDialog onClose={() => setWatching(false)} />}
     </Page>
   )
 }
