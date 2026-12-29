@@ -4,7 +4,7 @@
 
 **[Open Timevault](https://timevault.shubhamgrg.com)**. It runs in the browser, with no app to install and no password.
 
-[![Watch the two-minute Timevault video](docs/preview.gif)](docs/timevault.mp4)
+[![Watch the two-minute Timevault video on YouTube](docs/preview.gif)](https://youtu.be/iwxBsd_Brb4)
 
 ## How it works
 
