@@ -1,10 +1,37 @@
 # Timevault
 
-Formerly Timefold. The Cloudflare resources and the calendar invite ids still use that name, and `timefold.shubhamgrg.com` must keep working for links already sent.
+**Dream it. Seal it.** Write down what you want from the year, seal it in an envelope, and leave it shut until December 31. Do it alone or with friends, then open everything together and see what came true.
 
-Seal your manifestations, typed or as photos, in an envelope until the end of the year. The spec is in [prd.md](prd.md).
+**[Open Timevault](https://timevault.shubhamgrg.com)**. It runs in the browser, with no app to install and no password.
 
-React + Vite frontend, Cloudflare Pages Functions, D1, private R2, Resend.
+[![Watch the two-minute Timevault video](docs/preview.gif)](docs/timevault.mp4)
+
+## How it works
+
+| | |
+| --- | --- |
+| ![Typing a manifestation on a phone](docs/write.jpg) | ![Holding the seal shut](docs/seal.jpg) |
+| **1. Write it down.** Type your manifestations or add photos, up to 25 per envelope. If one is vague, like "Travel more", Timevault asks "How many trips?" | **2. Seal it.** Pick an envelope color and a seal, then press and hold. The seal falls asleep on top, and you get an email with a calendar invite. |
+| ![A shared vault full of sealed envelopes](docs/friends.jpg) | ![Stamping a vision board as halfway done](docs/reveal.jpg) |
+| **3. Invite friends.** Share a link and everyone seals their own. You can see who's in and how many they wrote, but not what they wrote. | **4. Open it.** On reveal day, hold to wake your seal and stamp each one: Came true, Halfway or Not this year. |
+
+## Ways to use it
+
+| Who | What goes in | When it opens |
+| --- | --- | --- |
+| Just you | Goals for the year | December 31, 8 PM |
+| Best friends | Predictions about each other | New Year's Eve, or any date you pick |
+| A wedding | Wishes from the guests | The first anniversary |
+| Your team | Bets on how the launch will go | Launch day |
+
+Shared vaults can open on any date up to 10 years away.
+
+## Good to know
+
+- **You can peek, but it counts.** Hold for a second and a half to see your own envelope early. Every peek is counted, and only you see the count.
+- **Friends see inside only after you open yours.** Reveal day alone exposes nothing.
+- **Someone missing on reveal day?** Ask to open their envelope. They get a 4-digit code by email and can share it or say no.
+- **Signing in** uses a code sent to your email.
 
 ## Run locally
 
@@ -47,3 +74,8 @@ Set `APP_BASE_URL` and `EMAIL_FROM` in `wrangler.toml`. The sender's domain must
 | `server/` | Signing, sessions, tokens, email, `.ics` |
 | `shared/` | Limits and response types used by both sides |
 | `migrations/` | D1 schema |
+| `docs/` | Video and images for this README |
+
+React + Vite frontend, Cloudflare Pages Functions, D1, private R2, Resend. [prd.md](prd.md) is the original spec; the app has grown since.
+
+The Cloudflare resources are named `timefold`, the project's first name.
