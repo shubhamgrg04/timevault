@@ -1,0 +1,21 @@
+name = "timefold"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+[vars]
+APP_BASE_URL = "https://timefold.shubhamgrg.com"
+EMAIL_FROM = "Timevault <seal@timefold.shubhamgrg.com>"
+
+# RESEND_API_KEY and AUTH_SECRET are secrets:
+#   npx wrangler pages secret put AUTH_SECRET
+#   npx wrangler pages secret put RESEND_API_KEY
+
+[[d1_databases]]
+binding = "DB"
+database_name = "timefold"
+database_id = "9ac3c9f9-c96e-4179-80ec-00e74b1f8bab"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "timefold-originals"
