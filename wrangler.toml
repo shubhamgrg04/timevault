@@ -3,7 +3,7 @@ compatibility_date = "2026-12-01"
 pages_build_output_dir = "dist"
 
 [vars]
-APP_BASE_URL = "https://timefold.shubhamgrg.com"
+APP_BASE_URL = "https://timevault.shubhamgrg.com"
 EMAIL_FROM = "Timevault <seal@timevault.shubhamgrg.com>"
 
 # RESEND_API_KEY and AUTH_SECRET are secrets:

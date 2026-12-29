@@ -1,6 +1,6 @@
 # Timevault
 
-Formerly Timefold. The domain, the Cloudflare resources and the calendar invite ids still use that name.
+Formerly Timefold. The Cloudflare resources and the calendar invite ids still use that name, and `timefold.shubhamgrg.com` must keep working for links already sent.
 
 Seal your manifestations, typed or as photos, in an envelope until the end of the year. The spec is in [prd.md](prd.md).
 
